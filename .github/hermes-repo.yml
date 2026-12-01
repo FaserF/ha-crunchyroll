@@ -1,5 +1,10 @@
 # Hermes Fleet Configuration
 type: ha-integration
+
+ha_integration:
+  domain: crunchyroll
+  categories:
+    - media_entertainment.tv_streaming
 profile: full
 openhands:
   enabled: true

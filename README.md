@@ -1,11 +1,13 @@
 ﻿# Crunchyroll (for Home Assistant)
 
+<!-- ha-marketplace:exclude-start -->
 [![GitHub Release](https://img.shields.io/github/release/FaserF/ha-crunchyroll.svg?style=flat-square)](https://github.com/FaserF/ha-crunchyroll/releases)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-crunchyroll/latest/crunchyroll.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-crunchyroll/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-crunchyroll.svg?style=flat-square)](LICENSE)
-[![Home Assistant Marketplace](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
+[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=crunchyroll)
 [![CI Orchestrator](https://github.com/FaserF/ha-crunchyroll/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-crunchyroll/actions/workflows/ci-orchestrator.yml)
+<!-- ha-marketplace:exclude-end -->
 
 A clean, production-ready Home Assistant custom integration for **Crunchyroll**. Seamlessly monitor your personal anime watchlist, continue watching series, completed shows, watch history, premium subscription status, and recommendations directly inside your Smart Home dashboard and automations.
 
@@ -122,15 +124,16 @@ Unlike fragile web scraping solutions or browser automation scripts, this integr
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
-### Option 1: HACS (Recommended)
+### Option 1: Home Assistant Marketplace (fka HACS) (Recommended)
 
 This integration is available via the official Home Assistant **Marketplace** (HA 2026.11+) or as a custom repository.
 
 [![Open your Home Assistant instance and open the repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-crunchyroll&category=integration)
 
-1. Open **HACS** in your Home Assistant instance.
+1. Open **Home Assistant Marketplace (fka HACS)** in your Home Assistant instance.
 2. Click the top-right menu (three dots) and select **Custom repositories**.
 3. Add `FaserF/ha-crunchyroll` with category **Integration**.
 4. Search for **Crunchyroll** and click **Download**.
@@ -148,6 +151,7 @@ This integration is available via the official Home Assistant **Marketplace** (H
 4. Restart Home Assistant.
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 
