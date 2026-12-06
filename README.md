@@ -20,6 +20,7 @@ A clean, production-ready Home Assistant custom integration for **Crunchyroll**.
 | [🛡️ Security](#-security--privacy) | [❓ FAQ](#-troubleshooting--faq) | [🧑‍💻 Development](#-development) | [📄 License](#-license) |
 
 ### Why use this integration?
+
 Unlike fragile web scraping solutions or browser automation scripts, this integration connects natively to Crunchyroll's official OAuth2 and mobile REST APIs. It communicates over secure HTTPS, handles automatic token refreshes, accurately calculates playback percentages, aggregates completed versus in-progress series, and provides full service endpoints to manage watchlists and browse the catalog directly from Home Assistant.
 
 ---
@@ -121,7 +122,6 @@ Unlike fragile web scraping solutions or browser automation scripts, this integr
 | **Home Assistant Green & Official Hardware** | Recommended hardware foundation for local Home Assistant integrations | [Official Device Page →](https://fabiseitz.de/go/ha-hardware) |
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Local Zigbee2MQTT, ZHA & Matter-over-Thread wireless mesh | [Official Device Page →](https://fabiseitz.de/go/ha-zigbee) |
 
-
 ---
 
 <!-- ha-marketplace:exclude-start -->
@@ -144,10 +144,12 @@ This integration is available via the official Home Assistant **Marketplace** (H
 1. Download the latest release asset `crunchyroll.zip` from the [Releases](https://github.com/FaserF/ha-crunchyroll/releases) page.
 2. Extract the `crunchyroll` directory into `<homeassistant-config>/custom_components/`.
 3. Verify the folder structure is:
+
    ```text
    config/custom_components/crunchyroll/__init__.py
    config/custom_components/crunchyroll/manifest.json
    ```
+
 4. Restart Home Assistant.
 
 ---
@@ -211,7 +213,9 @@ After setup, click **Configure** on the integration page to customize settings a
 ### Attribute Details
 
 #### `in_progress_animes`
+
 Contains an array of objects for every anime currently in progress with exact playhead timestamps and percentage:
+
 ```json
 {
   "series_id": "GY5P48XEY",
@@ -231,7 +235,9 @@ Contains an array of objects for every anime currently in progress with exact pl
 ```
 
 #### `completed_animes`
+
 Contains an array of series watched to completion:
+
 ```json
 {
   "series_id": "GR751KNZY",
@@ -252,7 +258,9 @@ Contains an array of series watched to completion:
 The integration provides a complete set of services for automations and dashboard actions. All query services return response data using Home Assistant's `SupportsResponse.ONLY` standard.
 
 ### `crunchyroll.search`
+
 Search the Crunchyroll anime catalog.
+
 ```yaml
 action: crunchyroll.search
 data:
@@ -261,7 +269,9 @@ data:
 ```
 
 ### `crunchyroll.add_to_watchlist`
+
 Add a series or movie to your account's watchlist.
+
 ```yaml
 action: crunchyroll.add_to_watchlist
 data:
@@ -269,7 +279,9 @@ data:
 ```
 
 ### `crunchyroll.remove_from_watchlist`
+
 Remove an anime from your watchlist.
+
 ```yaml
 action: crunchyroll.remove_from_watchlist
 data:
@@ -277,7 +289,9 @@ data:
 ```
 
 ### `crunchyroll.mark_as_watched`
+
 Mark a specific episode or series as fully watched.
+
 ```yaml
 action: crunchyroll.mark_as_watched
 data:
@@ -285,7 +299,9 @@ data:
 ```
 
 ### `crunchyroll.get_watchlist`
+
 Fetch current watchlist items with a configurable limit.
+
 ```yaml
 action: crunchyroll.get_watchlist
 data:
@@ -293,7 +309,9 @@ data:
 ```
 
 ### `crunchyroll.get_history`
+
 Fetch recent watch history items with exact playhead timestamps.
+
 ```yaml
 action: crunchyroll.get_history
 data:
@@ -301,7 +319,9 @@ data:
 ```
 
 ### `crunchyroll.get_popular`
+
 Fetch current trending and popular anime series.
+
 ```yaml
 action: crunchyroll.get_popular
 data:
@@ -309,7 +329,9 @@ data:
 ```
 
 ### `crunchyroll.get_similar`
+
 Get recommendations and similar series for a specific anime ID.
+
 ```yaml
 action: crunchyroll.get_similar
 data:
@@ -318,7 +340,9 @@ data:
 ```
 
 ### `crunchyroll.get_seasons`
+
 Fetch season structure for any anime series.
+
 ```yaml
 action: crunchyroll.get_seasons
 data:
@@ -326,7 +350,9 @@ data:
 ```
 
 ### `crunchyroll.get_episodes`
+
 Fetch all episodes belonging to a specific season ID.
+
 ```yaml
 action: crunchyroll.get_episodes
 data:
@@ -334,7 +360,9 @@ data:
 ```
 
 ### `crunchyroll.get_custom_list_items`
+
 Retrieve all content items inside a user custom Crunchylist.
+
 ```yaml
 action: crunchyroll.get_custom_list_items
 data:
@@ -342,7 +370,9 @@ data:
 ```
 
 ### `crunchyroll.get_simulcasts`
+
 Fetch current seasonal simulcast releases.
+
 ```yaml
 action: crunchyroll.get_simulcasts
 data:
@@ -350,7 +380,9 @@ data:
 ```
 
 ### `crunchyroll.get_movies`
+
 Browse anime movie listings in the catalog.
+
 ```yaml
 action: crunchyroll.get_movies
 data:
@@ -358,7 +390,9 @@ data:
 ```
 
 ### `crunchyroll.get_up_next`
+
 Query the next up episode for any series ID.
+
 ```yaml
 action: crunchyroll.get_up_next
 data:
@@ -366,7 +400,9 @@ data:
 ```
 
 ### `crunchyroll.get_series_details`
+
 Retrieve comprehensive metadata (episode count, season count, maturity, and artwork) for any series ID.
+
 ```yaml
 action: crunchyroll.get_series_details
 data:
@@ -374,7 +410,9 @@ data:
 ```
 
 ### `crunchyroll.update_playhead`
+
 Update the playback progress position in seconds (resume time) for a specific episode.
+
 ```yaml
 action: crunchyroll.update_playhead
 data:
@@ -383,7 +421,9 @@ data:
 ```
 
 ### `crunchyroll.create_custom_list`
+
 Create a new custom Crunchylist in your account.
+
 ```yaml
 action: crunchyroll.create_custom_list
 data:
@@ -391,7 +431,9 @@ data:
 ```
 
 ### `crunchyroll.add_to_custom_list`
+
 Add an anime series or movie to an existing Crunchylist.
+
 ```yaml
 action: crunchyroll.add_to_custom_list
 data:
@@ -400,7 +442,9 @@ data:
 ```
 
 ### `crunchyroll.remove_from_custom_list`
+
 Remove an anime from a custom Crunchylist.
+
 ```yaml
 action: crunchyroll.remove_from_custom_list
 data:
@@ -409,7 +453,9 @@ data:
 ```
 
 ### `crunchyroll.switch_profile`
+
 Switch the active Crunchyroll profile using the target profile ID.
+
 ```yaml
 action: crunchyroll.switch_profile
 data:
@@ -440,6 +486,7 @@ action:
       data:
         image: "{{ trigger.event.data.image_url }}"
 ```
+
 </details>
 
 <details>
@@ -461,6 +508,7 @@ action:
         url: "{{ trigger.event.data.url }}"
         image: "{{ trigger.event.data.image_url }}"
 ```
+
 </details>
 
 <details>
@@ -486,6 +534,7 @@ action:
               brightness_pct: 25
               rgb_color: [255, 120, 0]
 ```
+
 </details>
 
 <details>
@@ -510,6 +559,7 @@ action:
         Congratulations! You just finished watching
         {{ state_attr('sensor.crunchyroll_user_completed_animes', 'latest_completed_series') }}!
 ```
+
 </details>
 
 <details>
@@ -530,6 +580,7 @@ action:
       title: "⚠️ Crunchyroll Premium Inactive"
       message: "Your Crunchyroll account is no longer reported as Premium. Check your billing."
 ```
+
 </details>
 
 <details>
@@ -547,6 +598,7 @@ action:
     data:
       content_id: "GY5P48XEY"
 ```
+
 </details>
 
 ---
@@ -554,6 +606,7 @@ action:
 ## 🛡️ Security & Privacy
 
 This integration was engineered with strict security principles:
+
 - **No Web Scraping**: Communicates exclusively via TLS-encrypted REST and OAuth2 endpoints.
 - **Credential Safety**: User passwords are exchanged directly for secure bearer tokens and are never transmitted elsewhere.
 - **Automatic Diagnostics Redaction**: Home Assistant diagnostics automatically mask sensitive fields including `email`, `account_id`, `access_token`, and `refresh_token`.
@@ -564,17 +617,22 @@ This integration was engineered with strict security principles:
 ## ❓ Troubleshooting & FAQ
 
 ### Why are my in-progress anime counts different from total history?
+
 Crunchyroll distinguishes between **Continue Watching** (anime episodes you are currently watching or whose next episode is ready) and **Watch History** (an audit trail of every played episode).
+
 - `sensor.crunchyroll_<user>_in_progress_animes` represents your active continue-watching queue with accurate progress percentages.
 - `sensor.crunchyroll_<user>_completed_animes` captures series whose logged episodes have been watched to the end without remaining in the active queue.
 
 ### Does this integration require a Premium subscription?
+
 **No.** Both free and premium Crunchyroll accounts are supported. If you have a free account, `sensor.crunchyroll_<user>_account` will show state `free`, and the `binary_sensor.crunchyroll_<user>_premium` will indicate `off`. All watchlist and history sensors work regardless of tier.
 
 ### How often is data refreshed?
+
 By default, the integration polls Crunchyroll every **86400 seconds (24 hours)**. You can adjust this in the integration's **Options Flow**; the minimum is **3600 seconds (1 hour)** to avoid API rate limits.
 
 ### What happens if my login credentials change?
+
 If your password changes or an authentication token becomes invalid, Home Assistant will prompt you with an automatic re-authentication flow in **Settings > Devices & Services** without losing your sensor entity history.
 
 ---
@@ -582,6 +640,7 @@ If your password changes or an authentication token becomes invalid, Home Assist
 ## 🧑‍💻 Development
 
 This project adheres to the highest code quality and testing standards:
+
 - **Code Linter**: `ruff check .`
 - **Code Formatter**: `ruff format .`
 - **Type Checker**: `mypy custom_components/`
@@ -604,6 +663,7 @@ make check
 ```
 
 Or run commands individually:
+
 ```bash
 python -m ruff check . --fix
 python -m ruff format .
