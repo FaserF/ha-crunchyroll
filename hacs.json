@@ -2,5 +2,6 @@
   "name": "Crunchyroll",
   "render_readme": true,
   "zip_release": true,
-  "filename": "crunchyroll.zip"
+  "filename": "crunchyroll.zip",
+  "homeassistant": "2026.12.0"
 }

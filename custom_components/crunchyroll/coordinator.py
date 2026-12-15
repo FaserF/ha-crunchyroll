@@ -7,7 +7,11 @@ from datetime import timedelta
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailed,
+    UpdateFailedUnreachable,
+)
 
 from .api.client import CrunchyrollClient
 from .api.exceptions import AuthenticationError, ConnectionError, CrunchyrollError
@@ -53,7 +57,7 @@ class CrunchyrollDataUpdateCoordinator(DataUpdateCoordinator[CrunchyrollData]):
                 f"Crunchyroll authentication failed: {err}"
             ) from err
         except ConnectionError as err:
-            raise UpdateFailed(
+            raise UpdateFailedUnreachable(
                 f"Connection error fetching Crunchyroll data: {err}"
             ) from err
         except CrunchyrollError as err:
