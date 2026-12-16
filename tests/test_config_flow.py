@@ -48,6 +48,10 @@ async def test_flow_user_success(hass: HomeAssistant, mock_crunchyroll_client) -
             result2["flow_id"],
             {},
         )
+        if result3.get("step_id") == "privacy":
+            result3 = await hass.config_entries.flow.async_configure(
+                result3["flow_id"], {"privacy_accepted": True}
+            )
         assert result3["type"] == data_entry_flow.FlowResultType.CREATE_ENTRY
         assert result3["title"] == "Crunchyroll (AnimeHero)"
         assert result3["data"][CONF_EMAIL] == "test@example.com"
@@ -199,6 +203,10 @@ async def test_flow_user_multiple_profiles(
                 CONF_PROFILE_ID: "prof-2",
             },
         )
+        if result4.get("step_id") == "privacy":
+            result4 = await hass.config_entries.flow.async_configure(
+                result4["flow_id"], {"privacy_accepted": True}
+            )
         assert result4["type"] == data_entry_flow.FlowResultType.CREATE_ENTRY
         assert result4["title"] == "Crunchyroll (Profile Two)"
         assert result4["data"][CONF_PROFILE_ID] == "prof-2"
