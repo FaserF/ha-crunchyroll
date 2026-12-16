@@ -45,6 +45,9 @@
     "abort": {
       "already_configured": "This Crunchyroll account is already configured.",
       "account_mismatch": "The account provided does not match the existing account."
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration..."
     }
   },
   "options": {
