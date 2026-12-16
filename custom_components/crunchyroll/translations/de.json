@@ -27,12 +27,20 @@
           "email": "E-Mail oder Benutzername",
           "password": "Passwort"
         }
+      },
+      "privacy": {
+        "title": "Datenverarbeitung & Datenschutz",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "data": {
+          "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
+        }
       }
     },
     "error": {
       "cannot_connect": "Verbindung zu den Crunchyroll-Servern fehlgeschlagen.",
       "invalid_auth": "Ungültige E-Mail/Benutzername oder falsches Passwort.",
-      "unknown": "Unerwarteter Fehler aufgetreten."
+      "unknown": "Unerwarteter Fehler aufgetreten.",
+      "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren."
     },
     "abort": {
       "already_configured": "Dieses Crunchyroll-Konto ist bereits konfiguriert.",

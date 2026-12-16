@@ -12,14 +12,13 @@ except ImportError:
     import voluptuous as vol  # type: ignore[no-redef]
 from homeassistant.config_entries import (
     ConfigEntry,
-    ConfigFlow,
     ConfigFlowResult,
-    OptionsFlow,
 )
 from homeassistant.core import callback
 
 from .api.client import CrunchyrollClient
 from .api.exceptions import AuthenticationError, ConnectionError, CrunchyrollError
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_ACCESS_TOKEN,
     CONF_AUDIO_LOCALE,
@@ -51,7 +50,7 @@ STEP_USER_DATA_SCHEMA = vol.Schema(
 )
 
 
-class CrunchyrollConfigFlow(ConfigFlow, domain=DOMAIN):
+class CrunchyrollConfigFlow(BaseConfigFlow, domain=DOMAIN):
     """Handle a config flow for Crunchyroll."""
 
     VERSION = 1
@@ -270,7 +269,7 @@ class CrunchyrollConfigFlow(ConfigFlow, domain=DOMAIN):
         }
 
         title = profile.profile_name or profile.username or self._user_input[CONF_EMAIL]
-        return self.async_create_entry(
+        return await self.async_finish_with_privacy(
             title=f"Crunchyroll ({title})",
             data=entry_data,
         )
@@ -284,7 +283,7 @@ class CrunchyrollConfigFlow(ConfigFlow, domain=DOMAIN):
         return CrunchyrollOptionsFlowHandler()
 
 
-class CrunchyrollOptionsFlowHandler(OptionsFlow):
+class CrunchyrollOptionsFlowHandler(BaseOptionsFlow):
     """Handle Crunchyroll options."""
 
     def __init__(self) -> None:
