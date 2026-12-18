@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/github/license/FaserF/ha-crunchyroll.svg?style=flat-square)](LICENSE)
 [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=crunchyroll)
-[![CI Orchestrator](https://github.com/FaserF/ha-crunchyroll/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-crunchyroll/actions/workflows/ci-orchestrator.yml)
+[![CI Orchestrator](https://github.com/FaserF/ha-crunchyroll/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-crunchyroll/actions/workflows/ci.yml)
 <!-- ha-marketplace:exclude-end -->
 
 A clean, production-ready Home Assistant custom integration for **Crunchyroll**. Seamlessly monitor your personal anime watchlist, continue watching series, completed shows, watch history, premium subscription status, and recommendations directly inside your Smart Home dashboard and automations.
