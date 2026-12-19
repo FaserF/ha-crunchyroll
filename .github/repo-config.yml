@@ -1,0 +1,44 @@
+type: ha-integration
+ha_integration:
+  domain: crunchyroll
+  categories:
+  - media_entertainment.tv_streaming
+profile: full
+openhands:
+  enabled: true
+  auto_triage: true
+  interactive_commands: true
+code_review:
+  enabled: true
+releases:
+  enabled: true
+permissions:
+  allow_collaborators: true
+  public_actions:
+  - review
+  - help
+  restricted_actions:
+  - resolve
+  - autofix
+  - pause
+deprecated: false
+pages:
+  enabled: true
+sponsors:
+  enabled: true
+  github: FaserF
+  paypal: FaserF
+readme:
+  managed: true
+  owner: FaserF
+  repo_name: ha-crunchyroll
+  title: Crunchyroll
+  tagline: Home Assistant custom integration for Crunchyroll - monitor watch progress,
+    watchlists, simulcasts, and release calendar schedules with native API automations
+    and actions.
+  docs_url: https://faserf.github.io/ha-crunchyroll/
+  banner:
+    mode: capsule
+  quick_links: true
+  show_support: true
+  show_agent_commands: true

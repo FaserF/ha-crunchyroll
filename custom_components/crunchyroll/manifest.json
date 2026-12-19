@@ -11,7 +11,7 @@
   "connectivity": [
     "cloud"
   ],
-  "documentation": "https://github.com/FaserF/ha-crunchyroll",
+  "documentation": "https://faserf.github.io/ha-crunchyroll/",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/FaserF/ha-crunchyroll/issues",
