@@ -41,20 +41,6 @@ Home Assistant custom integration for Crunchyroll - monitor watch progress, watc
 
 A clean, production-ready Home Assistant custom integration for **Crunchyroll**. Seamlessly monitor your personal anime watchlist, continue watching series, completed shows, watch history, premium subscription status, and recommendations directly inside your Smart Home dashboard and automations.
 
-## 🧭 Quick Links
-
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [✨ Features](#-features) | [❤️ Support](#️-support-this-project) | [📦 Installation](#-installation) | [⚙️ Configuration](#️-configuration) |
-| [📊 Entities & Attributes](#-entities--attributes) | [🛠️ Options](#️-options-flow) | [🧱 Services](#-services) | [📖 Automations](#-automation-examples) |
-| [🛡️ Security](#-security--privacy) | [❓ FAQ](#-troubleshooting--faq) | [🧑‍💻 Development](#-development) | [📄 License](#-license) |
-
-### Why use this integration?
-
-Unlike fragile web scraping solutions or browser automation scripts, this integration connects natively to Crunchyroll's official OAuth2 and mobile REST APIs. It communicates over secure HTTPS, handles automatic token refreshes, accurately calculates playback percentages, aggregates completed versus in-progress series, and provides full service endpoints to manage watchlists and browse the catalog directly from Home Assistant.
-
----
-
 ## ✨ Features
 
 - **🔐 Native OAuth2 Authentication**:
@@ -128,22 +114,6 @@ Unlike fragile web scraping solutions or browser automation scripts, this integr
 
 ---
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job** — bug hunting, testing with live accounts, reverse-engineering official endpoints, and building new features.
->
-> **This project is and will always remain 100% free.** There are no paywalls, hidden tiers, or telemetry.
->
-> Donations are completely voluntary — every contribution helps me stay motivated and dedicate more time to open-source Home Assistant integrations! 💪
-
-<div align="center">
-
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-
-</div>
-
----
-
 ## 🔌 Recommended Hardware & Ecosystem Links
 
 | Device / Service | Integration Use Case | Link |
@@ -154,39 +124,9 @@ Unlike fragile web scraping solutions or browser automation scripts, this integr
 ---
 
 <!-- ha-marketplace:exclude-start -->
-## 📦 Installation
-
-### Option 1: Home Assistant Marketplace (fka HACS) (Recommended)
-
-This integration is available via the official Home Assistant **Marketplace** (HA 2026.11+) or as a custom repository.
-
-
-1. Open **Home Assistant Marketplace (fka HACS)** in your Home Assistant instance.
-2. Click the top-right menu (three dots) and select **Custom repositories**.
-3. Add `FaserF/ha-crunchyroll` with category **Integration**.
-4. Search for **Crunchyroll** and click **Download**.
-5. Restart Home Assistant.
-
-### Option 2: Manual Installation
-
-1. Download the latest release asset `crunchyroll.zip` from the [Releases](https://github.com/FaserF/ha-crunchyroll/releases) page.
-2. Extract the `crunchyroll` directory into `<homeassistant-config>/custom_components/`.
-3. Verify the folder structure is:
-
-   ```text
-   config/custom_components/crunchyroll/__init__.py
-   config/custom_components/crunchyroll/manifest.json
-   ```
-
-4. Restart Home Assistant.
-
----
-<!-- ha-marketplace:exclude-end -->
-
 ## ⚙️ Configuration
 
 Adding your Crunchyroll account is done entirely through the Home Assistant UI. **No YAML configuration is required.**
-
 
 1. Navigate to **Settings > Devices & Services** in Home Assistant.
 2. Click **Add Integration** and search for **Crunchyroll**.
@@ -707,10 +647,6 @@ python -m pytest
 - **Crunchyroll**: All anime metadata, cover art, and trademarks are property of [Crunchyroll, LLC](https://www.crunchyroll.com).
 
 ---
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 <!-- readme:custom-end -->
 
 <!-- readme:install-start -->
@@ -741,7 +677,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
