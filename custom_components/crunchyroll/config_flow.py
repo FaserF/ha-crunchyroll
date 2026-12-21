@@ -18,7 +18,7 @@ from homeassistant.core import callback
 
 from .api.client import CrunchyrollClient
 from .api.exceptions import AuthenticationError, ConnectionError, CrunchyrollError
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow, build_password_selector
 from .const import (
     CONF_ACCESS_TOKEN,
     CONF_AUDIO_LOCALE,
@@ -45,7 +45,7 @@ _LOGGER = logging.getLogger(__name__)
 STEP_USER_DATA_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_EMAIL): str,
-        vol.Required(CONF_PASSWORD): str,
+        vol.Required(CONF_PASSWORD): build_password_selector(),
     }
 )
 

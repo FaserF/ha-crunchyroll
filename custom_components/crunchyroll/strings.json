@@ -1,0 +1,148 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Crunchyroll",
+        "description": "{start_banner}\n\nEnter your Crunchyroll credentials to connect Home Assistant.",
+        "data": {
+          "email": "Email or Username",
+          "password": "Password"
+        }
+      },
+      "profile": {
+        "title": "Select Profile",
+        "description": "Choose which profile you want Home Assistant to use.",
+        "data": {
+          "profile_id": "Profile"
+        }
+      },
+      "device_limits": {
+        "title": "Account & Device Usage Information",
+        "description": "Detected Plan: **{tier}**\n\n- **Device Slot**: Home Assistant registers as 1 device in your Crunchyroll device activation pool (max. **{max_devices}** devices).\n- **Concurrent Streams**: Your plan allows up to **{max_streams}** simultaneous video streams. Note: Home Assistant only fetches metadata and will **never** consume a video streaming slot.\n\n*Note: Crunchyroll's API does not expose active live streams or third-party devices in real-time.*"
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate with Crunchyroll",
+        "description": "Your Crunchyroll credentials are no longer valid. Please enter your credentials to reconnect.",
+        "data": {
+          "email": "Email or Username",
+          "password": "Password"
+        }
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **External APIs / Data sources:** {external_apis}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to Crunchyroll servers.",
+      "invalid_auth": "Invalid email/username or password.",
+      "unknown": "Unexpected error occurred.",
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "timeout": "Connection timed out. Please try again.",
+      "invalid_url": "Invalid URL format.",
+      "no_results": "No matching results found. Please adjust your search."
+    },
+    "abort": {
+      "already_configured": "This Crunchyroll account is already configured.",
+      "account_mismatch": "The account provided does not match the existing account.",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Configuration updated successfully.",
+      "single_instance_allowed": "Only a single instance is supported.",
+      "unknown": "Unexpected error occurred."
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration...",
+      "discovering": "Searching for local services and devices...",
+      "searching": "Searching available entries...",
+      "validating": "Validating credentials and fetching metadata...",
+      "authenticating": "Authenticating with service...",
+      "loading": "Loading options and service capabilities..."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Crunchyroll Options",
+        "description": "Adjust polling interval (minimum 3600 seconds / 1 hour) and language preferences.",
+        "data": {
+          "email": "Email or Username",
+          "password": "Password",
+          "profile_id": "Profile",
+          "scan_interval": "Update Interval (seconds, min. 3600)",
+          "locale": "Content Locale",
+          "preferred_audio_language": "Preferred Audio Language",
+          "auto_remove_watched_from_watchlist": "Automatically remove watched anime from watchlist on sync"
+        }
+      }
+    },
+    "error": {
+      "min_scan_interval": "Update interval must be at least 3600 seconds (1 hour).",
+      "invalid_auth": "Invalid email/username or password.",
+      "cannot_connect": "Failed to connect to Crunchyroll servers.",
+      "unknown": "Unexpected error occurred."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "account": {
+        "name": "Account"
+      },
+      "watchlist": {
+        "name": "Watchlist"
+      },
+      "completed_animes": {
+        "name": "Completed Animes"
+      },
+      "in_progress_animes": {
+        "name": "In-Progress Animes"
+      },
+      "new_animes": {
+        "name": "New Animes"
+      },
+      "popular_animes": {
+        "name": "Popular Animes"
+      },
+      "simulcasts": {
+        "name": "Simulcasts"
+      },
+      "movies": {
+        "name": "Movies"
+      },
+      "custom_lists": {
+        "name": "Custom Lists"
+      },
+      "new_episodes_for_watched": {
+        "name": "New Episodes for Watched Anime"
+      },
+      "new_episodes": {
+        "name": "New Episodes"
+      },
+      "devices_streams": {
+        "name": "Devices and Streams"
+      }
+    },
+    "calendar": {
+      "releases": {
+        "name": "Releases"
+      }
+    },
+    "button": {
+      "clean_watchlist": {
+        "name": "Clean Watched from Watchlist"
+      }
+    },
+    "media_player": {
+      "media_player": {
+        "name": "Media Player"
+      }
+    },
+    "select": {
+      "profile": {
+        "name": "Profile"
+      }
+    }
+  }
+}
