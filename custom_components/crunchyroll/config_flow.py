@@ -201,7 +201,7 @@ class CrunchyrollConfigFlow(BaseConfigFlow, domain=DOMAIN):
                 ),
                 self._profiles[0],
             )
-            return self._create_entry_from_profile(selected_profile)
+            return await self._create_entry_from_profile(selected_profile)
 
         profile_options = {
             (p.profile_id or p.account_id): p.profile_name or p.username or p.profile_id
@@ -230,7 +230,7 @@ class CrunchyrollConfigFlow(BaseConfigFlow, domain=DOMAIN):
             if len(self._profiles) > 1:
                 return await self.async_step_profile()
             selected = self._profiles[0]
-            return self._create_entry_from_profile(selected)
+            return await self._create_entry_from_profile(selected)
 
         sub = self._subscription
         tier = getattr(sub, "tier", "free") if sub else "free"
@@ -249,7 +249,7 @@ class CrunchyrollConfigFlow(BaseConfigFlow, domain=DOMAIN):
             description_placeholders=placeholders,
         )
 
-    def _create_entry_from_profile(self, profile: Any) -> ConfigFlowResult:
+    async def _create_entry_from_profile(self, profile: Any) -> ConfigFlowResult:
         """Create entry from chosen profile."""
         detected_locale = profile.preferred_communication_language or DEFAULT_LOCALE
         detected_audio = (

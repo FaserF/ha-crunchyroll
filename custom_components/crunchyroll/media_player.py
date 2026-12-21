@@ -89,7 +89,7 @@ class CrunchyrollMediaPlayer(
         self._attr_media_content_type = MediaType.VIDEO
 
     @property
-    def client(self):
+    def client(self) -> Any:
         """Return the API client."""
         return self.coordinator.client
 
