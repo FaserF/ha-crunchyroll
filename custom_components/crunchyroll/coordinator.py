@@ -10,7 +10,6 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
-    UpdateFailedUnreachable,
 )
 
 from .api.client import CrunchyrollClient
@@ -57,7 +56,7 @@ class CrunchyrollDataUpdateCoordinator(DataUpdateCoordinator[CrunchyrollData]):
                 f"Crunchyroll authentication failed: {err}"
             ) from err
         except ConnectionError as err:
-            raise UpdateFailedUnreachable(
+            raise UpdateFailed(
                 f"Connection error fetching Crunchyroll data: {err}"
             ) from err
         except CrunchyrollError as err:
