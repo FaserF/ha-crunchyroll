@@ -226,3 +226,12 @@ def mock_crunchyroll_client(mock_crunchyroll_data: CrunchyrollData):
     client.refresh_token = "mock_refresh_token"
     client.token_expiry = 9999999999.0
     return client
+
+
+@pytest.fixture(autouse=True)
+def stub_panel_custom_dependency(hass):
+    """Mark http/frontend/panel_custom as loaded in headless unit tests."""
+    hass.config.components.add("http")
+    hass.config.components.add("frontend")
+    hass.config.components.add("panel_custom")
+    yield
