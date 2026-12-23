@@ -65,6 +65,8 @@ Home Assistant custom integration for Crunchyroll - monitor watch progress, watc
 | `password` | `config:user, config:reauth_confirm, options:init` | `string/auto` | Password |
 | `profile_id` | `config:profile, options:init` | `string/auto` | Profile |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
+| `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 | `scan_interval` | `options:init` | `option` | Update Interval (seconds, min. 3600) |
 | `locale` | `options:init` | `option` | Content Locale |
 | `preferred_audio_language` | `options:init` | `option` | Preferred Audio Language |
