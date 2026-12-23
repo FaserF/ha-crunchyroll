@@ -394,6 +394,7 @@ class CrunchyrollPopularAnimesSensor(_BaseCrunchyrollSensor):
             ATTR_POPULAR_ANIMES: items,
         }
 
+
 from .sensor_extra import (  # noqa: E402,F401
     CrunchyrollCustomListsSensor,
     CrunchyrollDeviceStreamsSensor,
