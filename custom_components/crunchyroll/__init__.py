@@ -36,6 +36,7 @@ PLATFORMS: Final[list[Platform]] = [
     Platform.BUTTON,
     Platform.MEDIA_PLAYER,
     Platform.SELECT,
+    Platform.UPDATE,
 ]
 
 
