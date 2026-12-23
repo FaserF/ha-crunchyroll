@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 try:
     from homeassistant.util.ssl import get_default_context
@@ -27,6 +27,23 @@ BASE_URL = "https://beta-api.crunchyroll.com"
 
 class _CrunchyrollClientPart1Mixin:
     """Mixin part 1 for CrunchyrollClient."""
+
+    if TYPE_CHECKING:
+        account_id: Any
+        get_categories: Any
+        get_continue_watching: Any
+        get_custom_lists: Any
+        get_new_animes: Any
+        get_popular_animes: Any
+        get_profile: Any
+        get_profiles: Any
+        get_recommendations: Any
+        get_subscription: Any
+        get_watch_history_with_total: Any
+        get_watchlist: Any
+        locale: Any
+        preferred_audio_language: Any
+        request: Any
 
     async def get_series_seasons(self, series_id: str) -> list[dict[str, Any]]:
         """Fetch seasons for an anime series."""

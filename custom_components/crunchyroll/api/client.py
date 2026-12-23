@@ -22,12 +22,16 @@ PUBLIC_TOKEN = (
 BASE_URL = "https://beta-api.crunchyroll.com"
 
 
-from .client_part1 import _CrunchyrollClientPart1Mixin
-from .client_part2 import _CrunchyrollClientPart2Mixin
-from .client_part3 import _CrunchyrollClientPart3Mixin
+from .client_part1 import _CrunchyrollClientPart1Mixin  # noqa: E402
+from .client_part2 import _CrunchyrollClientPart2Mixin  # noqa: E402
+from .client_part3 import _CrunchyrollClientPart3Mixin  # noqa: E402
 
 
-class CrunchyrollClient(_CrunchyrollClientPart1Mixin, _CrunchyrollClientPart2Mixin, _CrunchyrollClientPart3Mixin):
+class CrunchyrollClient(
+    _CrunchyrollClientPart1Mixin,
+    _CrunchyrollClientPart2Mixin,
+    _CrunchyrollClientPart3Mixin,
+):
     """Async API Client for Crunchyroll using native REST OAuth2 endpoints."""
 
     def __init__(
@@ -73,43 +77,3 @@ class CrunchyrollClient(_CrunchyrollClientPart1Mixin, _CrunchyrollClientPart2Mix
                 client_kwargs["verify"] = get_default_context()
             self._client = httpx.AsyncClient(**client_kwargs)
             self._owns_client = True
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

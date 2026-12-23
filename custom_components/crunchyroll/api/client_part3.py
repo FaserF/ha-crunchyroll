@@ -5,7 +5,7 @@ from __future__ import annotations
 import inspect
 import logging
 from datetime import UTC, datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import httpx
 
@@ -32,6 +32,22 @@ BASE_URL = "https://beta-api.crunchyroll.com"
 
 class _CrunchyrollClientPart3Mixin:
     """Mixin part 3 for CrunchyrollClient."""
+
+    if TYPE_CHECKING:
+        _client: Any
+        _on_token_refresh: Any
+        _owns_client: Any
+        access_token: Any
+        account_id: Any
+        device_id: Any
+        device_name: Any
+        device_type: Any
+        email: Any
+        get_profile: Any
+        password: Any
+        profile_id: Any
+        refresh_token: Any
+        token_expiry: Any
 
     async def close(self) -> None:
         if self._owns_client:

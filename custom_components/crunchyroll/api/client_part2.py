@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import jwt
 
@@ -31,6 +31,14 @@ BASE_URL = "https://beta-api.crunchyroll.com"
 
 class _CrunchyrollClientPart2Mixin:
     """Mixin part 2 for CrunchyrollClient."""
+
+    if TYPE_CHECKING:
+        access_token: Any
+        account_id: Any
+        external_id: Any
+        locale: Any
+        profile_id: Any
+        request: Any
 
     async def get_profile(self) -> CrunchyrollProfile:
         me_data: dict[str, Any] = {}
