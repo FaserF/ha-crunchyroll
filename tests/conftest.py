@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 import socket
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 import pytest_socket
@@ -231,6 +231,8 @@ def mock_crunchyroll_client(mock_crunchyroll_data: CrunchyrollData):
 @pytest.fixture(autouse=True)
 def stub_panel_custom_dependency(hass):
     """Mark http/frontend/panel_custom as loaded in headless unit tests."""
+    if hass.http is None:
+        hass.http = MagicMock()
     hass.config.components.add("http")
     hass.config.components.add("frontend")
     hass.config.components.add("panel_custom")
