@@ -1,0 +1,92 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "premium": {
+        "default": "mdi:crown-outline",
+        "state": {
+          "on": "mdi:crown"
+        }
+      }
+    },
+    "button": {
+      "clean_watchlist": {
+        "default": "mdi:broom"
+      }
+    },
+    "calendar": {
+      "releases": {
+        "default": "mdi:calendar-star"
+      }
+    },
+    "media_player": {
+      "media_player": {
+        "default": "mdi:television-play"
+      }
+    },
+    "select": {
+      "profile": {
+        "default": "mdi:account-switch-outline"
+      }
+    },
+    "sensor": {
+      "account": {
+        "default": "mdi:account-circle-outline"
+      },
+      "watchlist": {
+        "default": "mdi:bookmark-multiple-outline"
+      },
+      "completed_animes": {
+        "default": "mdi:check-circle-outline"
+      },
+      "in_progress_animes": {
+        "default": "mdi:progress-clock"
+      },
+      "new_animes": {
+        "default": "mdi:new-box"
+      },
+      "popular_animes": {
+        "default": "mdi:fire"
+      },
+      "custom_lists": {
+        "default": "mdi:playlist-star"
+      },
+      "simulcasts": {
+        "default": "mdi:broadcast"
+      },
+      "movies": {
+        "default": "mdi:movie-open-outline"
+      },
+      "new_episodes_for_watched": {
+        "default": "mdi:bell-badge-outline"
+      },
+      "new_episodes": {
+        "default": "mdi:television-guide"
+      },
+      "devices_streams": {
+        "default": "mdi:devices"
+      }
+    }
+  },
+  "services": {
+    "search": "mdi:magnify",
+    "get_watchlist": "mdi:bookmark-multiple-outline",
+    "get_history": "mdi:history",
+    "add_to_watchlist": "mdi:bookmark-plus-outline",
+    "remove_from_watchlist": "mdi:bookmark-remove-outline",
+    "get_popular": "mdi:fire",
+    "get_similar": "mdi:auto-fix",
+    "get_seasons": "mdi:folder-multiple-outline",
+    "get_episodes": "mdi:format-list-numbered",
+    "get_custom_list_items": "mdi:playlist-play",
+    "mark_as_watched": "mdi:check-bold",
+    "update_playhead": "mdi:play-speed",
+    "create_custom_list": "mdi:playlist-plus",
+    "add_to_custom_list": "mdi:playlist-edit",
+    "remove_from_custom_list": "mdi:playlist-minus",
+    "switch_profile": "mdi:account-switch-outline",
+    "get_simulcasts": "mdi:broadcast",
+    "get_movies": "mdi:movie-open-outline",
+    "get_up_next": "mdi:skip-next-circle-outline",
+    "get_series_details": "mdi:information-outline"
+  }
+}
