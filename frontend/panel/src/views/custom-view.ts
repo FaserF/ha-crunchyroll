@@ -89,7 +89,7 @@ export function renderCustomView(
         {
           skeletonCount: 4,
           onRetry: () => callbacks?.onRefresh(),
-          renderData: ({ summary: s }) => {
+          renderData: ({ summary: s }: { summary: typeof summary }) => {
             const kpis: StandardPanelKpi[] = [
               {
                 id: "entities",
@@ -121,7 +121,7 @@ export function renderCustomView(
               },
             ];
 
-            const health: StandardPanelHealthItem[] = s.entities.map((e) => ({
+            const health: StandardPanelHealthItem[] = s.entities.map((e: HassEntityState) => ({
               id: e.entity_id,
               label: String(e.attributes?.friendly_name ?? e.entity_id),
               status: mapHealthStatus(e.state),
