@@ -17,6 +17,31 @@ from typing import Any
 
 _LOGGER = logging.getLogger(__name__)
 
+try:
+    from .self_update_marketplace import (
+        CONF_ENABLE_SELF_UPDATE,
+        _has_marketplace_configured,
+        is_managed_by_marketplace,
+    )
+    from .self_update_marketplace import (
+        remove_stale_self_update_entity as _remove_stale_self_update_entity,
+    )
+    from .self_update_marketplace import (
+        should_suppress_self_update as _should_suppress_self_update,
+    )
+except ImportError:
+    from faserf_ha_templates.self_update_marketplace import (
+        CONF_ENABLE_SELF_UPDATE,
+        _has_marketplace_configured,
+        is_managed_by_marketplace,
+    )
+    from faserf_ha_templates.self_update_marketplace import (
+        remove_stale_self_update_entity as _remove_stale_self_update_entity,
+    )
+    from faserf_ha_templates.self_update_marketplace import (
+        should_suppress_self_update as _should_suppress_self_update,
+    )
+
 DEFAULT_CHECK_INTERVAL = timedelta(hours=24)
 _GITHUB_REPO_RE = re.compile(r"github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)")
 
@@ -244,6 +269,11 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
         """Refresh update metadata from GitHub Releases with ETag caching."""
         if not self._owner_repo or async_get_clientsession is None:
             return
+        if _should_suppress_self_update(
+            self.hass, self._entry, self._owner_repo, self._domain
+        ):
+            _remove_stale_self_update_entity(self.hass, self._domain)
+            return
         session = async_get_clientsession(self.hass)
         await async_fetch_github_release(
             session,
@@ -302,25 +332,28 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
             raise
 
 
-async def async_setup_self_update(
+def _register_self_update_entity(
     hass: Any,
     entry: Any,
     async_add_entities: Any,
     *,
-    owner_repo: str | None = None,
-    component_dir: Path | None = None,
+    domain: str,
+    owner_repo: str | None,
+    component_dir: Path | None,
+    manifest: dict[str, Any],
 ) -> bool:
-    """Add the native self-update entity at most once per integration domain."""
-    if hasattr(hass, "async_add_executor_job"):
-        import inspect
-
-        maybe = hass.async_add_executor_job(load_component_manifest, component_dir)
-        manifest = await maybe if inspect.isawaitable(maybe) else maybe
-    else:
-        manifest = load_component_manifest(component_dir)
-    domain = str(manifest.get("domain") or getattr(entry, "domain", "integration"))
+    """Register the fallback self-update entity once if not suppressed by Marketplace."""
     flag_key = f"{domain}_self_update_added"
     if hass.data.get(flag_key):
+        return False
+    resolved_repo = owner_repo or derive_owner_repo_from_manifest(manifest) or ""
+    if _should_suppress_self_update(hass, entry, resolved_repo, domain):
+        _remove_stale_self_update_entity(hass, domain)
+        _LOGGER.debug(
+            "Skipping self-update entity for %s (%s): suppressed by HA Marketplace/HACS",
+            domain,
+            resolved_repo,
+        )
         return False
     hass.data[flag_key] = True
     entity = FaserFIntegrationSelfUpdateEntity(
@@ -334,11 +367,80 @@ async def async_setup_self_update(
     return True
 
 
+async def async_setup_self_update(
+    hass: Any,
+    entry: Any,
+    async_add_entities: Any,
+    *,
+    owner_repo: str | None = None,
+    component_dir: Path | None = None,
+) -> bool:
+    """Add the native self-update entity unless HA Marketplace/HACS is installed."""
+    if hasattr(hass, "async_add_executor_job"):
+        import inspect
+
+        maybe = hass.async_add_executor_job(load_component_manifest, component_dir)
+        manifest = await maybe if inspect.isawaitable(maybe) else maybe
+    else:
+        manifest = load_component_manifest(component_dir)
+    domain = str(manifest.get("domain") or getattr(entry, "domain", "integration"))
+    flag_key = f"{domain}_self_update_added"
+    if hass.data.get(flag_key):
+        return False
+
+    resolved_repo = owner_repo or derive_owner_repo_from_manifest(manifest) or ""
+    if _should_suppress_self_update(hass, entry, resolved_repo, domain):
+        _remove_stale_self_update_entity(hass, domain)
+        _LOGGER.debug(
+            "Skipping self-update entity for %s (%s): Marketplace installed (opt-in via %s)",
+            domain,
+            resolved_repo,
+            CONF_ENABLE_SELF_UPDATE,
+        )
+        return False
+
+    if (
+        _has_marketplace_configured(hass)
+        and not getattr(hass, "is_running", False)
+        and hasattr(hass, "bus")
+    ):
+
+        async def _async_deferred_setup(_event: Any = None) -> None:
+            _register_self_update_entity(
+                hass,
+                entry,
+                async_add_entities,
+                domain=domain,
+                owner_repo=owner_repo,
+                component_dir=component_dir,
+                manifest=manifest,
+            )
+
+        unsub = hass.bus.async_listen_once(
+            EVENT_HOMEASSISTANT_STARTED, _async_deferred_setup
+        )
+        if hasattr(entry, "async_on_unload") and callable(unsub):
+            entry.async_on_unload(unsub)
+        return False
+
+    return _register_self_update_entity(
+        hass,
+        entry,
+        async_add_entities,
+        domain=domain,
+        owner_repo=owner_repo,
+        component_dir=component_dir,
+        manifest=manifest,
+    )
+
+
 __all__ = [
+    "CONF_ENABLE_SELF_UPDATE",
     "DEFAULT_CHECK_INTERVAL",
     "RESTART_REQUIRED_TRANSLATIONS",
     "FaserFIntegrationSelfUpdateEntity",
     "async_setup_self_update",
     "derive_owner_repo_from_manifest",
+    "is_managed_by_marketplace",
     "load_component_manifest",
 ]
