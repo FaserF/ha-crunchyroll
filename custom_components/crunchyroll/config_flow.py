@@ -268,9 +268,8 @@ class CrunchyrollConfigFlow(BaseConfigFlow, domain=DOMAIN):
             CONF_TOKEN_EXPIRY: self._user_input.get(CONF_TOKEN_EXPIRY),
         }
 
-        title = profile.profile_name or profile.username or self._user_input[CONF_EMAIL]
         return await self.async_finish_with_privacy(
-            title=f"Crunchyroll ({title})",
+            title="Crunchyroll",
             data=entry_data,
         )
 

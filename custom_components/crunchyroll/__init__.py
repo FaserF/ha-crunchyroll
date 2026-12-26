@@ -25,6 +25,7 @@ from .const import (
     DOMAIN,
 )
 from .coordinator import CrunchyrollDataUpdateCoordinator
+from .pii_migration import async_sanitize_entry_and_registry
 from .services import async_setup_services, async_unload_services
 
 _LOGGER = logging.getLogger(__name__)
@@ -43,6 +44,7 @@ PLATFORMS: Final[list[Platform]] = [
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Crunchyroll from a config entry."""
     hass.data.setdefault(DOMAIN, {})
+    await async_sanitize_entry_and_registry(hass, entry, "Crunchyroll")
 
     scan_interval = entry.options.get(
         CONF_SCAN_INTERVAL,

@@ -23,6 +23,19 @@ REDACT_KEYS = {
     "access_token",
     "refresh_token",
     "account_id",
+    "profile_id",
+    "username",
+    "title",
+}
+ISSUE_KEYS_TO_REDACT = {
+    CONF_PASSWORD,
+    CONF_EMAIL,
+    "password",
+    "email",
+    "access_token",
+    "refresh_token",
+    "account_id",
+    "username",
 }
 
 
