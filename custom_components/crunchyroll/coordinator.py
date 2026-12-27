@@ -12,6 +12,13 @@ from homeassistant.helpers.update_coordinator import (
     UpdateFailed,
 )
 
+try:
+    from homeassistant.helpers.update_coordinator import (  # type: ignore[attr-defined]
+        UpdateFailedUnreachable,
+    )
+except ImportError:
+    UpdateFailedUnreachable = UpdateFailed  # type: ignore[misc, assignment]
+
 from .api.client import CrunchyrollClient
 from .api.exceptions import AuthenticationError, ConnectionError, CrunchyrollError
 from .api.models import CrunchyrollData
@@ -56,7 +63,7 @@ class CrunchyrollDataUpdateCoordinator(DataUpdateCoordinator[CrunchyrollData]):
                 f"Crunchyroll authentication failed: {err}"
             ) from err
         except ConnectionError as err:
-            raise UpdateFailed(
+            raise UpdateFailedUnreachable(
                 f"Connection error fetching Crunchyroll data: {err}"
             ) from err
         except CrunchyrollError as err:

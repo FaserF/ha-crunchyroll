@@ -49,8 +49,8 @@ class _CrunchyrollClientPart2Mixin:
                 self.external_id = str(
                     me_data.get("external_id", self.external_id or "")
                 )
-        except CrunchyrollError:
-            pass
+        except CrunchyrollError as exc:
+            _LOGGER.debug("Optional Crunchyroll /me lookup skipped: %s", exc)
 
         try:
             data = await self.request("GET", "accounts/v1/me/profile")

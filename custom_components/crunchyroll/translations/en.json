@@ -7,6 +7,10 @@
         "data": {
           "email": "Email or Username",
           "password": "Password"
+        },
+        "data_description": {
+          "email": "Account email address used for authentication.",
+          "password": "Account password (stored securely)."
         }
       },
       "profile": {
@@ -14,6 +18,9 @@
         "description": "Choose which profile you want Home Assistant to use.",
         "data": {
           "profile_id": "Profile"
+        },
+        "data_description": {
+          "profile_id": "Crunchyroll user profile to track."
         }
       },
       "device_limits": {
@@ -26,6 +33,10 @@
         "data": {
           "email": "Email or Username",
           "password": "Password"
+        },
+        "data_description": {
+          "email": "Account email address used for authentication.",
+          "password": "Account password (stored securely)."
         }
       },
       "privacy": {
@@ -35,6 +46,11 @@
           "privacy_accepted": "I understand and accept this data processing",
           "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
           "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
+        },
+        "data_description": {
+          "privacy_accepted": "Confirm that you reviewed how this integration processes data.",
+          "sentinel_issues_opt_in": "Optionally share redacted error and diagnostic reports with HA Sentinel.",
+          "sentinel_analytics_opt_in": "Optionally share anonymous usage counters with HA Sentinel."
         }
       }
     },
@@ -84,8 +100,20 @@
             "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
             "data": {
               "github_token": "GitHub Personal Access Token (optional override)"
+            },
+            "data_description": {
+              "github_token": "Optional GitHub Personal Access Token to raise API rate limits for update checks."
             }
           }
+        },
+        "data_description": {
+          "email": "Account email address used for authentication.",
+          "password": "Account password (stored securely).",
+          "profile_id": "Crunchyroll user profile to track.",
+          "scan_interval": "Polling interval between automatic updates.",
+          "locale": "Language locale used for titles, synopses, and metadata.",
+          "preferred_audio_language": "Preferred audio track language for playback metadata.",
+          "auto_remove_watched_from_watchlist": "Remove fully watched series from your Crunchyroll watchlist automatically."
         }
       }
     },
